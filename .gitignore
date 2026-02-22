@@ -1,6 +1,5 @@
 # Environment
-.env
-!.env.example
+# .env included intentionally
 
 # Python
 __pycache__/
