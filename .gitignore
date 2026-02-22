@@ -1,0 +1,19 @@
+# Environment
+.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.venv/
+venv/
+dist/
+build/
+
+# Logs
+*.log
+
+# Claude
+.claude/settings.local.json

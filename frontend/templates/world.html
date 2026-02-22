@@ -1,0 +1,505 @@
+{% extends "base.html" %}
+
+{% block title %}Asturias 3D - App 3JS{% endblock %}
+
+{% block extra_css %}
+<style>
+    .world-toolbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 48px;
+        background: linear-gradient(90deg, #3A6F9A, #4682B4, #6FA3CC);
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        gap: 8px;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .world-toolbar .brand {
+        font-family: 'Figtree', 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #fff;
+        margin-right: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .world-toolbar .divider {
+        width: 1px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.3);
+        margin: 0 4px;
+    }
+
+    .world-toolbar .tbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-family: 'Figtree', sans-serif;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .world-toolbar .tbtn:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .world-toolbar .tbtn.active {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: #fff;
+    }
+
+    .world-toolbar .spacer { flex: 1; }
+
+    /* Canvas */
+    #canvas-container {
+        position: fixed;
+        top: 48px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+    }
+
+    #canvas-container canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Tooltip */
+    .tooltip-3d {
+        position: fixed;
+        pointer-events: none;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        padding: 10px 14px;
+        font-family: 'Figtree', sans-serif;
+        font-size: 0.82rem;
+        line-height: 1.4;
+        color: #2D2D2D;
+        z-index: 300;
+        display: none;
+        transform: translate(-50%, -120%);
+    }
+
+    .tooltip-3d .tt-name {
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: #3A6F9A;
+        margin-bottom: 2px;
+    }
+
+    .tooltip-3d .tt-elev {
+        color: #6C757D;
+    }
+
+    /* Info overlay */
+    .info-overlay {
+        position: fixed;
+        bottom: 16px;
+        left: 16px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+        padding: 14px 18px;
+        font-family: 'Figtree', sans-serif;
+        font-size: 0.82rem;
+        line-height: 1.4;
+        color: #2D2D2D;
+        z-index: 90;
+        max-width: 280px;
+    }
+
+    .info-overlay h4 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #3A6F9A;
+        margin-bottom: 6px;
+    }
+
+    .info-overlay .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 2px 0;
+    }
+
+    .info-overlay .lbl { color: #6C757D; }
+    .info-overlay .val { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* Legend */
+    .legend {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+        padding: 12px 16px;
+        font-family: 'Figtree', sans-serif;
+        font-size: 0.78rem;
+        z-index: 90;
+    }
+
+    .legend h4 {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #3A6F9A;
+        margin-bottom: 8px;
+    }
+
+    .legend-bar {
+        width: 180px;
+        height: 14px;
+        border-radius: 7px;
+        background: linear-gradient(90deg, #2d6a4f, #52b788, #b5a642, #a0522d, #d4d4d4, #ffffff);
+        margin-bottom: 4px;
+    }
+
+    .legend-labels {
+        display: flex;
+        justify-content: space-between;
+        color: #6C757D;
+        font-size: 0.72rem;
+    }
+
+    /* Loading */
+    .world-loading {
+        position: fixed;
+        top: 48px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(232, 236, 241, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 200;
+        transition: opacity 0.5s ease;
+    }
+
+    .world-loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .world-loading .spinner {
+        width: 48px;
+        height: 48px;
+        border: 4px solid #E0E0E0;
+        border-top-color: #4682B4;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin: 0 auto 12px;
+    }
+
+    .world-loading p {
+        font-family: 'Figtree', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #6C757D;
+        text-align: center;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Beacon tooltip (enhanced) */
+    .tooltip-3d .tt-capital {
+        font-size: 0.78rem;
+        color: #CB4154;
+        font-weight: 600;
+    }
+
+    .tooltip-3d .tt-pop {
+        color: #6C757D;
+        font-size: 0.78rem;
+    }
+
+    /* Detail Card */
+    .detail-card {
+        position: fixed;
+        top: 64px;
+        right: 16px;
+        width: 300px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+        font-family: 'Figtree', sans-serif;
+        z-index: 200;
+        transform: translateX(340px);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+    }
+
+    .detail-card.visible {
+        transform: translateX(0);
+    }
+
+    .detail-card-header {
+        background: linear-gradient(135deg, #3A6F9A, #4682B4);
+        padding: 14px 16px;
+        color: #fff;
+        position: relative;
+    }
+
+    .detail-card-header h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 0 0 2px 0;
+    }
+
+    .detail-card-header .dc-capital {
+        font-size: 0.8rem;
+        opacity: 0.85;
+        font-weight: 400;
+    }
+
+    .detail-card-close {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: #fff;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+    }
+
+    .detail-card-close:hover {
+        background: rgba(255, 255, 255, 0.35);
+    }
+
+    .detail-card-body {
+        padding: 14px 16px;
+    }
+
+    .dc-section {
+        margin-bottom: 12px;
+    }
+
+    .dc-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .dc-section-title {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #4682B4;
+        margin-bottom: 6px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #E8ECF1;
+    }
+
+    .dc-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 3px 0;
+        font-size: 0.82rem;
+    }
+
+    .dc-row .dc-lbl {
+        color: #6C757D;
+    }
+
+    .dc-row .dc-val {
+        font-weight: 600;
+        color: #2D2D2D;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dc-highlights {
+        font-size: 0.8rem;
+        color: #4A4A4A;
+        line-height: 1.5;
+        padding: 8px 10px;
+        background: #F5F7FA;
+        border-radius: 8px;
+        border-left: 3px solid #CB4154;
+    }
+
+    @media (max-width: 768px) {
+        .world-toolbar .tbtn span { display: none; }
+        .world-toolbar .brand span { display: none; }
+        .info-overlay { max-width: 220px; font-size: 0.75rem; }
+        .legend { display: none; }
+        .detail-card { width: 260px; right: 8px; top: 56px; }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<!-- Toolbar -->
+<div class="world-toolbar">
+    <div class="brand">
+        <i class="fas fa-mountain"></i>
+        <span>Asturias 3D</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="tbtn" id="btn-reset" title="Reset cámara">
+        <i class="fas fa-video"></i>
+        <span>Reset</span>
+    </button>
+    <button class="tbtn" id="btn-wireframe" title="Toggle wireframe">
+        <i class="fas fa-draw-polygon"></i>
+        <span>Wire</span>
+    </button>
+    <button class="tbtn active" id="btn-water" title="Toggle mar">
+        <i class="fas fa-water"></i>
+        <span>Mar</span>
+    </button>
+    <button class="tbtn active" id="btn-borders" title="Toggle bordes concejos">
+        <i class="fas fa-vector-square"></i>
+        <span>Bordes</span>
+    </button>
+    <button class="tbtn active" id="btn-beacons" title="Toggle capitales">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Capitales</span>
+    </button>
+
+    <div class="spacer"></div>
+
+    <button class="tbtn" id="btn-exaggerate" title="Cambiar exageración vertical">
+        <i class="fas fa-arrows-alt-v"></i>
+        <span>2x</span>
+    </button>
+
+    <div class="divider"></div>
+
+    <a href="{{ root_path }}/" class="tbtn" style="text-decoration:none">
+        <i class="fas fa-cube"></i>
+        <span>Viewer</span>
+    </a>
+</div>
+
+<!-- 3D Canvas -->
+<div id="canvas-container"></div>
+
+<!-- Hover Tooltip -->
+<div class="tooltip-3d" id="tooltip">
+    <div class="tt-name" id="tt-name"></div>
+    <div class="tt-capital" id="tt-capital"></div>
+    <div class="tt-elev" id="tt-elev"></div>
+    <div class="tt-pop" id="tt-pop"></div>
+</div>
+
+<!-- Detail Card -->
+<div class="detail-card" id="detail-card">
+    <div class="detail-card-header">
+        <h3 id="dc-name"></h3>
+        <div class="dc-capital" id="dc-capital"></div>
+        <button class="detail-card-close" id="dc-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="detail-card-body">
+        <div class="dc-section">
+            <div class="dc-section-title">Datos generales</div>
+            <div class="dc-row">
+                <span class="dc-lbl">Comarca</span>
+                <span class="dc-val" id="dc-comarca"></span>
+            </div>
+            <div class="dc-row">
+                <span class="dc-lbl">Población</span>
+                <span class="dc-val" id="dc-population"></span>
+            </div>
+            <div class="dc-row">
+                <span class="dc-lbl">Superficie</span>
+                <span class="dc-val" id="dc-area"></span>
+            </div>
+            <div class="dc-row">
+                <span class="dc-lbl">Altitud media</span>
+                <span class="dc-val" id="dc-elevation"></span>
+            </div>
+            <div class="dc-row">
+                <span class="dc-lbl">Densidad</span>
+                <span class="dc-val" id="dc-density"></span>
+            </div>
+        </div>
+        <div class="dc-section">
+            <div class="dc-section-title">Destacado</div>
+            <div class="dc-highlights" id="dc-highlights"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Info Overlay -->
+<div class="info-overlay" id="info-overlay">
+    <h4><i class="fas fa-mountain"></i> Asturias</h4>
+    <div class="row">
+        <span class="lbl">Concejos</span>
+        <span class="val" id="info-concejos">78</span>
+    </div>
+    <div class="row">
+        <span class="lbl">Altitud máx.</span>
+        <span class="val" id="info-max-elev">-</span>
+    </div>
+    <div class="row">
+        <span class="lbl">Altitud mín.</span>
+        <span class="val" id="info-min-elev">-</span>
+    </div>
+    <div class="row">
+        <span class="lbl">Triángulos</span>
+        <span class="val" id="info-triangles">-</span>
+    </div>
+</div>
+
+<!-- Elevation Legend -->
+<div class="legend" id="legend">
+    <h4>Altitud media</h4>
+    <div class="legend-bar"></div>
+    <div class="legend-labels">
+        <span>0 m</span>
+        <span>450 m</span>
+        <span>900 m</span>
+    </div>
+</div>
+
+<!-- Loading -->
+<div class="world-loading" id="loading">
+    <div>
+        <div class="spinner"></div>
+        <p>Construyendo concejos de Asturias...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.167.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.167.0/examples/jsm/"
+    }
+}
+</script>
+<script type="module" src="{{ root_path }}/static/js/world.js"></script>
+{% endblock %}

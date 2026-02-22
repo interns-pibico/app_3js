@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}3D Viewer - App 3JS{% endblock %}
+
+{% block body %}
+<!-- Toolbar -->
+<div class="toolbar">
+    <div class="toolbar-brand">
+        <i class="fas fa-cube"></i>
+        <span>3D Viewer</span>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <button class="toolbar-btn toolbar-btn-accent" id="btn-open" title="Abrir modelo 3D">
+        <i class="fas fa-folder-open"></i>
+        <span>Abrir</span>
+    </button>
+    <input type="file" id="file-input" accept=".glb,.gltf,.obj,.mtl">
+
+    <div class="toolbar-divider"></div>
+
+    <button class="toolbar-btn" id="btn-reset" title="Reset cámara">
+        <i class="fas fa-video"></i>
+        <span>Reset</span>
+    </button>
+    <button class="toolbar-btn active" id="btn-grid" title="Toggle grid">
+        <i class="fas fa-border-all"></i>
+        <span>Grid</span>
+    </button>
+    <button class="toolbar-btn" id="btn-wireframe" title="Toggle wireframe">
+        <i class="fas fa-draw-polygon"></i>
+        <span>Wire</span>
+    </button>
+
+    <div class="toolbar-spacer"></div>
+
+    <button class="toolbar-btn" id="btn-info" title="Toggle panel de información">
+        <i class="fas fa-info-circle"></i>
+        <span>Info</span>
+    </button>
+</div>
+
+<!-- 3D Canvas -->
+<div class="canvas-container" id="canvas-container"></div>
+
+<!-- Info Panel -->
+<div class="info-panel" id="info-panel">
+    <h3><i class="fas fa-cube"></i> Información del Modelo</h3>
+
+    <div class="info-group">
+        <div class="info-group-title">Archivo</div>
+        <div class="info-row">
+            <span class="label">Nombre</span>
+            <span class="value" id="info-filename">-</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Formato</span>
+            <span class="value" id="info-format">-</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Tamaño</span>
+            <span class="value" id="info-filesize">-</span>
+        </div>
+    </div>
+
+    <div class="info-group">
+        <div class="info-group-title">Geometría</div>
+        <div class="info-row">
+            <span class="label">Vértices</span>
+            <span class="value" id="info-vertices">-</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Triángulos</span>
+            <span class="value" id="info-triangles">-</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Meshes</span>
+            <span class="value" id="info-meshes">-</span>
+        </div>
+    </div>
+
+    <div class="info-group">
+        <div class="info-group-title">Dimensiones</div>
+        <div class="info-row">
+            <span class="label">Ancho (X)</span>
+            <span class="value" id="info-width">-</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Alto (Y)</span>
+            <span class="value" id="info-height">-</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Profundidad (Z)</span>
+            <span class="value" id="info-depth">-</span>
+        </div>
+    </div>
+
+    <div class="info-group">
+        <div class="info-group-title">Materiales</div>
+        <div class="info-row">
+            <span class="label">Materiales</span>
+            <span class="value" id="info-materials">-</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Texturas</span>
+            <span class="value" id="info-textures">-</span>
+        </div>
+    </div>
+</div>
+
+<!-- Drag & Drop Overlay -->
+<div class="drop-overlay" id="drop-overlay">
+    <div class="drop-overlay-content">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>Soltar modelo aquí</p>
+        <span class="formats">GLB, GLTF, OBJ</span>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loading-overlay">
+    <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p>Cargando modelo...</p>
+    </div>
+</div>
+
+<!-- Welcome Message -->
+<div class="welcome-message" id="welcome-message">
+    <i class="fas fa-cube"></i>
+    <h2>Visor de Modelos 3D</h2>
+    <p>Arrastra un archivo o pulsa "Abrir" para cargar un modelo</p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.167.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.167.0/examples/jsm/"
+    }
+}
+</script>
+<script type="module" src="{{ root_path }}/static/js/viewer.js"></script>
+{% endblock %}

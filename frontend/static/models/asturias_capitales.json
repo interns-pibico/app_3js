@@ -1,0 +1,551 @@
+{
+  "description": "Capitales y datos principales de los 78 concejos de Asturias",
+  "data": {
+    "Allande": {
+      "capital": "Pola de Allande",
+      "lon": -6.61, "lat": 43.23,
+      "population": 1600, "area": 369.4,
+      "comarca": "Suroccidente",
+      "highlights": "Castillo de San Martín, camino primitivo de Santiago"
+    },
+    "Aller": {
+      "capital": "Cabañaquinta",
+      "lon": -5.62, "lat": 43.13,
+      "population": 9800, "area": 375.8,
+      "comarca": "Caudal",
+      "highlights": "Estación de esquí de Fuentes de Invierno, Puerto de San Isidro"
+    },
+    "Amieva": {
+      "capital": "Sames",
+      "lon": -5.10, "lat": 43.23,
+      "population": 650, "area": 115.2,
+      "comarca": "Oriente",
+      "highlights": "Desfiladero de Los Beyos, Picos de Europa"
+    },
+    "Avilés": {
+      "capital": "Avilés",
+      "lon": -5.92, "lat": 43.56,
+      "population": 78000, "area": 26.8,
+      "comarca": "Avilés",
+      "highlights": "Centro Niemeyer, casco histórico medieval"
+    },
+    "Belmonte de Miranda": {
+      "capital": "Belmonte",
+      "lon": -6.24, "lat": 43.27,
+      "population": 1500, "area": 207.8,
+      "comarca": "Suroccidente",
+      "highlights": "Oro romano, ruta de las brañas vaqueiras"
+    },
+    "Bimenes": {
+      "capital": "Martín de Bimenes",
+      "lon": -5.52, "lat": 43.28,
+      "population": 1700, "area": 39.3,
+      "comarca": "Nalón",
+      "highlights": "Iglesia de San Emeterio, patrimonio minero"
+    },
+    "Boal": {
+      "capital": "Boal",
+      "lon": -6.80, "lat": 43.45,
+      "population": 1500, "area": 119.7,
+      "comarca": "Eo-Navia",
+      "highlights": "Museo Etnográfico, castros prerromanos"
+    },
+    "Cabrales": {
+      "capital": "Carreña de Cabrales",
+      "lon": -4.84, "lat": 43.31,
+      "population": 1900, "area": 238.3,
+      "comarca": "Oriente",
+      "highlights": "Queso de Cabrales DOP, Naranjo de Bulnes (Picu Urriellu)"
+    },
+    "Cabranes": {
+      "capital": "Santa Eulalia de Cabranes",
+      "lon": -5.40, "lat": 43.35,
+      "population": 1000, "area": 37.9,
+      "comarca": "Sidra",
+      "highlights": "Producción de sidra, paisaje rural tradicional"
+    },
+    "Candamo/Candamu": {
+      "capital": "Grullos",
+      "lon": -6.07, "lat": 43.44,
+      "population": 2000, "area": 66.4,
+      "comarca": "Bajo Nalón",
+      "highlights": "Cueva de la Peña de San Román (arte rupestre UNESCO)"
+    },
+    "Cangas de Onís": {
+      "capital": "Cangas de Onís",
+      "lon": -5.13, "lat": 43.35,
+      "population": 6400, "area": 212.8,
+      "comarca": "Oriente",
+      "highlights": "Primera capital del Reino de Asturias, puente romano, Covadonga"
+    },
+    "Cangas del Narcea": {
+      "capital": "Cangas del Narcea",
+      "lon": -6.55, "lat": 43.18,
+      "population": 12500, "area": 823.6,
+      "comarca": "Suroccidente",
+      "highlights": "Vino de Cangas DOP, Reserva de Muniellos"
+    },
+    "Caravia": {
+      "capital": "Prado",
+      "lon": -5.19, "lat": 43.47,
+      "population": 500, "area": 13.5,
+      "comarca": "Oriente",
+      "highlights": "Playa de la Espasa, concejo más pequeño de Asturias"
+    },
+    "Carreño": {
+      "capital": "Candás",
+      "lon": -5.76, "lat": 43.59,
+      "population": 10500, "area": 54.4,
+      "comarca": "Cabo Peñas",
+      "highlights": "Cabo Peñas (punto más septentrional de Asturias), Museo Antón"
+    },
+    "Caso": {
+      "capital": "Campo de Caso",
+      "lon": -5.35, "lat": 43.17,
+      "population": 1500, "area": 307.4,
+      "comarca": "Nalón",
+      "highlights": "Parque Natural de Redes (Reserva de la Biosfera)"
+    },
+    "Castrillón": {
+      "capital": "Piedras Blancas",
+      "lon": -5.90, "lat": 43.55,
+      "population": 22500, "area": 53.8,
+      "comarca": "Avilés",
+      "highlights": "Playas de Salinas y San Juan de Nieva"
+    },
+    "Castropol": {
+      "capital": "Castropol",
+      "lon": -7.03, "lat": 43.52,
+      "population": 3400, "area": 116.3,
+      "comarca": "Eo-Navia",
+      "highlights": "Ría del Eo, villa marinera histórica"
+    },
+    "Colunga": {
+      "capital": "Colunga",
+      "lon": -5.27, "lat": 43.49,
+      "population": 3300, "area": 97.4,
+      "comarca": "Sidra",
+      "highlights": "MUJA (Museo del Jurásico), costa de los dinosaurios"
+    },
+    "Corvera de Asturias": {
+      "capital": "Nubledo",
+      "lon": -5.88, "lat": 43.52,
+      "population": 16000, "area": 44.1,
+      "comarca": "Avilés",
+      "highlights": "Parque empresarial, cercanía a Avilés"
+    },
+    "Cuaña": {
+      "capital": "Cuaña",
+      "lon": -6.87, "lat": 43.44,
+      "population": 900, "area": 68.7,
+      "comarca": "Eo-Navia",
+      "highlights": "Castro de Coaña (poblado castreño)"
+    },
+    "Cudillero": {
+      "capital": "Cudillero",
+      "lon": -6.15, "lat": 43.56,
+      "population": 5000, "area": 84.5,
+      "comarca": "Bajo Nalón",
+      "highlights": "Anfiteatro marinero, L'Amuravela (fiesta tradicional)"
+    },
+    "Degaña": {
+      "capital": "Degaña",
+      "lon": -6.55, "lat": 42.97,
+      "population": 850, "area": 86.8,
+      "comarca": "Suroccidente",
+      "highlights": "Reserva Natural de Degaña, hayedos y osos pardos"
+    },
+    "Eilao": {
+      "capital": "Eilao",
+      "lon": -6.70, "lat": 43.35,
+      "population": 1600, "area": 165.1,
+      "comarca": "Suroccidente",
+      "highlights": "Patrimonio etnográfico, ruta de los molinos"
+    },
+    "El Franco": {
+      "capital": "La Caridad",
+      "lon": -6.98, "lat": 43.55,
+      "population": 3600, "area": 72.6,
+      "comarca": "Eo-Navia",
+      "highlights": "Playas de Porcía y Castello, ruta costera"
+    },
+    "El Valle Altu de Peñamellera": {
+      "capital": "Alles",
+      "lon": -4.67, "lat": 43.30,
+      "population": 530, "area": 93.6,
+      "comarca": "Oriente",
+      "highlights": "Queso de Peñamellera, Picos de Europa oriental"
+    },
+    "Gijón": {
+      "capital": "Gijón",
+      "lon": -5.66, "lat": 43.54,
+      "population": 271000, "area": 181.6,
+      "comarca": "Gijón",
+      "highlights": "Ciudad más poblada, playa de San Lorenzo, Laboral Ciudad de la Cultura"
+    },
+    "Gozón": {
+      "capital": "Luanco",
+      "lon": -5.79, "lat": 43.61,
+      "population": 10500, "area": 80.6,
+      "comarca": "Cabo Peñas",
+      "highlights": "Faro de Cabo Peñas, Museo Marítimo de Luanco"
+    },
+    "Grado": {
+      "capital": "Grado",
+      "lon": -6.07, "lat": 43.39,
+      "population": 9800, "area": 220.1,
+      "comarca": "Camín Real de la Mesa",
+      "highlights": "Mercado dominical histórico, prerrománico asturiano"
+    },
+    "Grandas de Salime": {
+      "capital": "Grandas de Salime",
+      "lon": -6.87, "lat": 43.22,
+      "population": 850, "area": 117.4,
+      "comarca": "Eo-Navia",
+      "highlights": "Museo Etnográfico, embalse de Salime, camino primitivo"
+    },
+    "Ibias": {
+      "capital": "San Antolín de Ibias",
+      "lon": -6.75, "lat": 43.03,
+      "population": 1200, "area": 316.5,
+      "comarca": "Suroccidente",
+      "highlights": "Bosques autóctonos, frontera con León y Lugo"
+    },
+    "Illas": {
+      "capital": "Illas",
+      "lon": -5.98, "lat": 43.43,
+      "population": 1000, "area": 25.7,
+      "comarca": "Avilés",
+      "highlights": "Paisaje rural, producción ganadera"
+    },
+    "Langreo": {
+      "capital": "Sama de Langreo",
+      "lon": -5.69, "lat": 43.30,
+      "population": 40000, "area": 82.5,
+      "comarca": "Nalón",
+      "highlights": "Valle del Nalón, patrimonio industrial minero, MUSI"
+    },
+    "Laviana": {
+      "capital": "Pola de Laviana",
+      "lon": -5.56, "lat": 43.23,
+      "population": 12500, "area": 131.4,
+      "comarca": "Nalón",
+      "highlights": "Cuna de Vital Aza, río Nalón, Revolución de 1934"
+    },
+    "Lena": {
+      "capital": "Pola de Lena",
+      "lon": -5.83, "lat": 43.16,
+      "population": 10500, "area": 315.6,
+      "comarca": "Caudal",
+      "highlights": "Santa Cristina de Lena (prerrománico UNESCO), Puerto de Pajares"
+    },
+    "Les Regueres": {
+      "capital": "Santullano",
+      "lon": -5.95, "lat": 43.38,
+      "population": 2000, "area": 47.6,
+      "comarca": "Oviedo",
+      "highlights": "Entorno rural cercano a Oviedo, ganadería"
+    },
+    "Llanera": {
+      "capital": "Posada de Llanera",
+      "lon": -5.83, "lat": 43.41,
+      "population": 14500, "area": 65.2,
+      "comarca": "Oviedo",
+      "highlights": "Parque Tecnológico de Asturias, crecimiento residencial"
+    },
+    "Llanes": {
+      "capital": "Llanes",
+      "lon": -4.75, "lat": 43.42,
+      "population": 13800, "area": 263.6,
+      "comarca": "Oriente",
+      "highlights": "Playa de Gulpiyuri, Cubos de la Memoria, sierra del Cuera"
+    },
+    "Mieres": {
+      "capital": "Mieres",
+      "lon": -5.77, "lat": 43.25,
+      "population": 38000, "area": 146.0,
+      "comarca": "Caudal",
+      "highlights": "Cuencas mineras, patrimonio industrial, Universidad"
+    },
+    "Morcín": {
+      "capital": "Santa Eulalia de Morcín",
+      "lon": -5.89, "lat": 43.25,
+      "population": 2700, "area": 50.4,
+      "comarca": "Caudal",
+      "highlights": "Monsacro (montaña sagrada), minas de San José"
+    },
+    "Muros de Nalón": {
+      "capital": "Muros de Nalón",
+      "lon": -6.10, "lat": 43.53,
+      "population": 1800, "area": 8.7,
+      "comarca": "Bajo Nalón",
+      "highlights": "Mirador del Espíritu Santo, desembocadura del Nalón"
+    },
+    "Nava": {
+      "capital": "Nava",
+      "lon": -5.50, "lat": 43.35,
+      "population": 5500, "area": 63.6,
+      "comarca": "Sidra",
+      "highlights": "Capital de la sidra, Festival de la Sidra Natural"
+    },
+    "Navia": {
+      "capital": "Navia",
+      "lon": -6.72, "lat": 43.55,
+      "population": 8800, "area": 62.1,
+      "comarca": "Eo-Navia",
+      "highlights": "Puerto pesquero, playa de Frexulfe"
+    },
+    "Noreña": {
+      "capital": "Noreña",
+      "lon": -5.70, "lat": 43.37,
+      "population": 5400, "area": 5.2,
+      "comarca": "Siero",
+      "highlights": "Ciudad más pequeña de España en extensión"
+    },
+    "Onís": {
+      "capital": "Benia de Onís",
+      "lon": -4.99, "lat": 43.32,
+      "population": 750, "area": 75.3,
+      "comarca": "Oriente",
+      "highlights": "Puerta de los Picos de Europa, queso Gamonéu DOP"
+    },
+    "Oviedo": {
+      "capital": "Oviedo",
+      "lon": -5.84, "lat": 43.36,
+      "population": 220000, "area": 186.7,
+      "comarca": "Oviedo",
+      "highlights": "Capital del Principado, Catedral, prerrománico, premios Princesa de Asturias"
+    },
+    "Parres": {
+      "capital": "Arriondas",
+      "lon": -5.18, "lat": 43.39,
+      "population": 5400, "area": 126.3,
+      "comarca": "Oriente",
+      "highlights": "Descenso Internacional del Sella, confluencia de ríos"
+    },
+    "Peñamellera Baja": {
+      "capital": "Panes",
+      "lon": -4.62, "lat": 43.32,
+      "population": 1300, "area": 83.3,
+      "comarca": "Oriente",
+      "highlights": "Desfiladero de La Hermida, puerta al Desfiladero de los Beyos"
+    },
+    "Pesoz": {
+      "capital": "Pesoz",
+      "lon": -6.86, "lat": 43.26,
+      "population": 140, "area": 36.5,
+      "comarca": "Eo-Navia",
+      "highlights": "Concejo menos poblado, paisaje virgen, calidad de vida"
+    },
+    "Piloña": {
+      "capital": "Infiesto",
+      "lon": -5.37, "lat": 43.35,
+      "population": 7500, "area": 283.4,
+      "comarca": "Sidra",
+      "highlights": "Avellana de Piloña, patrimonio cultural"
+    },
+    "Ponga": {
+      "capital": "Beleño",
+      "lon": -5.17, "lat": 43.18,
+      "population": 600, "area": 203.7,
+      "comarca": "Oriente",
+      "highlights": "Bosque de Peloño, hayedos y Parque Natural de Ponga"
+    },
+    "Pravia": {
+      "capital": "Pravia",
+      "lon": -6.10, "lat": 43.50,
+      "population": 8300, "area": 87.9,
+      "comarca": "Bajo Nalón",
+      "highlights": "Antigua capital del Reino de Asturias, Santianes de Pravia"
+    },
+    "Proaza": {
+      "capital": "Proaza",
+      "lon": -5.98, "lat": 43.23,
+      "population": 700, "area": 76.7,
+      "comarca": "Camín Real de la Mesa",
+      "highlights": "Senda del Oso, cercado del oso pardo"
+    },
+    "Quirós": {
+      "capital": "Bárzana",
+      "lon": -5.96, "lat": 43.17,
+      "population": 1100, "area": 209.5,
+      "comarca": "Caudal",
+      "highlights": "Puerto de Ventana, pastoreo de montaña"
+    },
+    "Ribadedeva": {
+      "capital": "Colombres",
+      "lon": -4.55, "lat": 43.38,
+      "population": 1700, "area": 33.6,
+      "comarca": "Oriente",
+      "highlights": "Archivo de Indianos, Quinta Guadalupe"
+    },
+    "Ribadesella": {
+      "capital": "Ribadesella",
+      "lon": -5.06, "lat": 43.46,
+      "population": 5800, "area": 84.9,
+      "comarca": "Oriente",
+      "highlights": "Cueva de Tito Bustillo (arte rupestre), Descenso del Sella"
+    },
+    "Ribera de Arriba": {
+      "capital": "Soto de Ribera",
+      "lon": -5.86, "lat": 43.31,
+      "population": 1900, "area": 21.7,
+      "comarca": "Oviedo",
+      "highlights": "Valle del Nalón, central térmica"
+    },
+    "Riosa": {
+      "capital": "La Vega de Riosa",
+      "lon": -5.86, "lat": 43.23,
+      "population": 2000, "area": 47.2,
+      "comarca": "Caudal",
+      "highlights": "Pico Angliru (ciclismo), paisaje de montaña"
+    },
+    "Salas": {
+      "capital": "Salas",
+      "lon": -6.25, "lat": 43.41,
+      "population": 5100, "area": 228.3,
+      "comarca": "Suroccidente",
+      "highlights": "Torre medieval, colegiata de Santa María la Mayor"
+    },
+    "San Martín de Oscos": {
+      "capital": "San Martín de Oscos",
+      "lon": -6.96, "lat": 43.30,
+      "population": 350, "area": 58.6,
+      "comarca": "Eo-Navia",
+      "highlights": "Ferrería de Mazonovo (museo del hierro), turismo rural"
+    },
+    "San Martín del Rey Aurelio": {
+      "capital": "Sotrondio",
+      "lon": -5.63, "lat": 43.28,
+      "population": 16500, "area": 56.3,
+      "comarca": "Nalón",
+      "highlights": "Patrimonio minero, Pozo Sotón (museo de la minería)"
+    },
+    "San Tiso D'Abres": {
+      "capital": "San Tirso de Abres",
+      "lon": -7.07, "lat": 43.38,
+      "population": 550, "area": 27.8,
+      "comarca": "Eo-Navia",
+      "highlights": "Confluencia de ríos, pesca de salmón"
+    },
+    "Santa Eulalia de Oscos": {
+      "capital": "Santa Eulalia de Oscos",
+      "lon": -7.01, "lat": 43.29,
+      "population": 400, "area": 47.2,
+      "comarca": "Eo-Navia",
+      "highlights": "Ferrerías, artesanía del hierro y cuchillería"
+    },
+    "Santo Adriano": {
+      "capital": "Tuñón",
+      "lon": -5.96, "lat": 43.26,
+      "population": 230, "area": 22.2,
+      "comarca": "Camín Real de la Mesa",
+      "highlights": "Iglesia de Santo Adriano de Tuñón (prerrománico UNESCO)"
+    },
+    "Sariego": {
+      "capital": "La Vega de Sariego",
+      "lon": -5.52, "lat": 43.38,
+      "population": 1400, "area": 27.9,
+      "comarca": "Sidra",
+      "highlights": "Paisaje rural, producción de sidra"
+    },
+    "Siero": {
+      "capital": "Pola de Siero",
+      "lon": -5.66, "lat": 43.39,
+      "population": 53000, "area": 211.3,
+      "comarca": "Siero",
+      "highlights": "Martes de campo (mercado ganadero), PEPA (polígono industrial)"
+    },
+    "Sobrescobio": {
+      "capital": "Rioseco",
+      "lon": -5.45, "lat": 43.20,
+      "population": 800, "area": 69.6,
+      "comarca": "Nalón",
+      "highlights": "Embalse de Rioseco, Parque Natural de Redes"
+    },
+    "Somiedo": {
+      "capital": "Pola de Somiedo",
+      "lon": -6.25, "lat": 43.10,
+      "population": 1200, "area": 291.4,
+      "comarca": "Camín Real de la Mesa",
+      "highlights": "Parque Natural de Somiedo (Reserva de la Biosfera), lagos y brañas"
+    },
+    "Sotu'l Barcu": {
+      "capital": "Soto del Barco",
+      "lon": -6.05, "lat": 43.51,
+      "population": 3900, "area": 32.1,
+      "comarca": "Bajo Nalón",
+      "highlights": "Castillo de San Martín, playas en la desembocadura del Nalón"
+    },
+    "Tapia": {
+      "capital": "Tapia de Casariego",
+      "lon": -6.94, "lat": 43.57,
+      "population": 3900, "area": 65.8,
+      "comarca": "Eo-Navia",
+      "highlights": "Campeonato de surf, playa de Peñarronda"
+    },
+    "Taramundi": {
+      "capital": "Taramundi",
+      "lon": -7.10, "lat": 43.35,
+      "population": 650, "area": 82.3,
+      "comarca": "Eo-Navia",
+      "highlights": "Cuchillería artesanal, pionero del turismo rural en España"
+    },
+    "Teverga": {
+      "capital": "La Plaza",
+      "lon": -6.09, "lat": 43.16,
+      "population": 1600, "area": 168.4,
+      "comarca": "Camín Real de la Mesa",
+      "highlights": "Parque de la Prehistoria, Colegiata de San Pedro"
+    },
+    "Tinéu": {
+      "capital": "Tineo",
+      "lon": -6.42, "lat": 43.33,
+      "population": 9500, "area": 540.8,
+      "comarca": "Suroccidente",
+      "highlights": "Segundo concejo más grande, camino primitivo de Santiago"
+    },
+    "Valdés": {
+      "capital": "Luarca",
+      "lon": -6.53, "lat": 43.54,
+      "population": 12200, "area": 431.7,
+      "comarca": "Eo-Navia",
+      "highlights": "Villa Blanca de la costa verde, cementerio con vistas al mar, Severo Ochoa"
+    },
+    "Vegadeo": {
+      "capital": "Vegadeo",
+      "lon": -7.04, "lat": 43.44,
+      "population": 3800, "area": 52.3,
+      "comarca": "Eo-Navia",
+      "highlights": "Mercado semanal, puerta occidental de Asturias"
+    },
+    "Villanueva de Oscos": {
+      "capital": "Villanueva de Oscos",
+      "lon": -6.88, "lat": 43.28,
+      "population": 250, "area": 72.4,
+      "comarca": "Eo-Navia",
+      "highlights": "Monasterio de Santa María de Villanueva"
+    },
+    "Villaviciosa": {
+      "capital": "Villaviciosa",
+      "lon": -5.43, "lat": 43.48,
+      "population": 14500, "area": 276.2,
+      "comarca": "Sidra",
+      "highlights": "Capital de la manzana, ría de Villaviciosa, iglesia de Valdediós"
+    },
+    "Villayón": {
+      "capital": "Villayón",
+      "lon": -6.62, "lat": 43.43,
+      "population": 1300, "area": 110.8,
+      "comarca": "Eo-Navia",
+      "highlights": "Cascada del Cioyo, paisaje natural"
+    },
+    "Yernes y Tameza": {
+      "capital": "Yernes",
+      "lon": -6.07, "lat": 43.22,
+      "population": 130, "area": 31.2,
+      "comarca": "Camín Real de la Mesa",
+      "highlights": "Uno de los concejos menos poblados, arquitectura tradicional"
+    }
+  }
+}

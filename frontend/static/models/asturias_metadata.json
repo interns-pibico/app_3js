@@ -1,0 +1,27 @@
+{
+  "bounds": {
+    "south": 42.88,
+    "north": 43.67,
+    "west": -7.18,
+    "east": -4.51
+  },
+  "elevation": {
+    "min": 0.0,
+    "max": 2700.0
+  },
+  "zoom": 10,
+  "tiles": {
+    "x_range": [
+      491,
+      499
+    ],
+    "y_range": [
+      373,
+      376
+    ]
+  },
+  "image_size": [
+    2304,
+    1024
+  ]
+}
