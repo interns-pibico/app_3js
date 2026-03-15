@@ -71,3 +71,10 @@ async def globe_page(request: Request):
         {"request": request, "root_path": settings.ROOT_PATH},
     )
 
+
+@app.get("/particles", response_class=HTMLResponse)
+async def particles_page(request: Request):
+    return templates.TemplateResponse(
+        "particles.html", {"request": request, "root_path": settings.ROOT_PATH}
+    )
+

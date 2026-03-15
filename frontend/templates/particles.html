@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}Particles Prototype — app_3js{% endblock %}
+
+{% block extra_css %}
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Figtree', system-ui, sans-serif; background: #f4f7fb; }
+
+/* ── Hero — replicamos EXACTAMENTE el .land-hero de api_label ── */
+.proto-hero {
+  position: relative;
+  background: linear-gradient(160deg, #eaf3fb 0%, #f4f7fb 50%, #eef4fa 100%);
+  padding: 4rem 0 3rem;
+  overflow: hidden;
+}
+#particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+@media (max-width: 479px) { #particles-canvas { display: none; } }
+
+/* section-inner igual que api_label */
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Hero inner: flex row a 1024px+ (igual que api_label) */
+.proto-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .proto-hero-inner {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 3rem;
+  }
+}
+
+/* Columna texto */
+.proto-text { flex: 1 1 50%; }
+
+.proto-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(70,130,180,0.12);
+  color: #4682B4;
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+.proto-text h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.75rem, 5vw, 3.1rem);
+  color: #1a2332;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+.proto-accent { color: #4682B4; }
+.proto-text p {
+  font-size: 1.05rem;
+  color: #6b7a8d;
+  line-height: 1.6;
+  max-width: 580px;
+  margin: 0 0 1.75rem;
+}
+.proto-actions {
+  display: flex;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 1023px) { .proto-actions { justify-content: center; } }
+.btn-primary-p {
+  background: #4682B4; color: #fff;
+  padding: 0.65rem 1.5rem; border-radius: 8px;
+  text-decoration: none; font-weight: 600;
+}
+.btn-outline-p {
+  border: 2px solid #4682B4; color: #4682B4;
+  padding: 0.65rem 1.5rem; border-radius: 8px;
+  text-decoration: none; font-weight: 600;
+}
+.proto-note { font-size: 0.78rem; color: #6b7a8d; opacity: 0.7; }
+
+/* Columna visual (mockup) — igual que api_label */
+.proto-visual {
+  flex: 1 1 45%;
+  max-width: 480px;
+  margin: 0 auto;
+  perspective: 800px;
+}
+.proto-mockup {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(70,130,180,0.18), 0 2px 8px rgba(0,0,0,0.06);
+  overflow: hidden;
+  transform: rotateX(2deg);
+}
+.proto-mockup-header {
+  background: #4682B4;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.proto-mockup-dots { display: flex; gap: 5px; }
+.proto-mockup-dots span {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+}
+.proto-mockup-body { padding: 1.25rem; }
+.proto-mockup-label-header {
+  background: #1a2332; color: #fff;
+  text-align: center; padding: 0.5rem;
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.05em; border-radius: 4px 4px 0 0;
+}
+.proto-mockup-row {
+  display: flex; justify-content: space-between;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.82rem; color: #1a2332;
+}
+.proto-mockup-row.sub { padding-left: 1.25rem; color: #6b7a8d; }
+
+/* Debug overlay */
+#debug-overlay {
+  position: fixed;
+  bottom: 1rem; left: 1rem;
+  background: rgba(0,0,0,0.78);
+  color: #fff;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  z-index: 1000;
+  line-height: 1.9;
+  pointer-events: none;
+}
+/* Guía visual: margen izquierdo y derecho del section-inner */
+.guide-left, .guide-right {
+  position: absolute; top: 0; bottom: 0; width: 1px;
+  background: rgba(203,65,84,0.25); pointer-events: none; z-index: 2;
+}
+.guide-left  { left:  calc(50% - 550px); }  /* 1100px/2 = 550px desde centro */
+.guide-right { right: calc(50% - 550px); }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="proto-hero">
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  {# Guías visuales — bordes del section-inner (1100px max-width) #}
+  <div class="guide-left"  title="section-inner left"></div>
+  <div class="guide-right" title="section-inner right"></div>
+
+  <div class="section-inner proto-hero-inner">
+
+    {# ── Columna texto ── #}
+    <div class="proto-text">
+      <div class="proto-badge">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Conforme al Reglamento (UE) n. 1169/2011
+      </div>
+      <h1>Genera etiquetas de producto <span class="proto-accent">conformes a normativa</span></h1>
+      <p>Crea etiquetas nutricionales, de cosmeticos, electronica y mas en segundos.
+         Escanea el codigo de barras, configura tu etiqueta y descarga en PDF o HTML.</p>
+      <div class="proto-actions">
+        <a href="#" class="btn-primary-p">⚡ Probar Gratis</a>
+        <a href="#" class="btn-outline-p">Ver planes</a>
+      </div>
+      <p class="proto-note">3 productos gratis, sin registro ni tarjeta</p>
+    </div>
+
+    {# ── Columna mockup ── #}
+    <div class="proto-visual">
+      <div class="proto-mockup">
+        <div class="proto-mockup-header">
+          <div class="proto-mockup-dots"><span></span><span></span><span></span></div>
+          Label Studio
+        </div>
+        <div class="proto-mockup-body">
+          <div class="proto-mockup-label-header">INFORMACION NUTRICIONAL</div>
+          <div class="proto-mockup-row"><span>Valor energetico</span><span>1845 kJ / 441 kcal</span></div>
+          <div class="proto-mockup-row"><span>Grasas</span><span>15,2 g</span></div>
+          <div class="proto-mockup-row sub"><span>de las cuales saturadas</span><span>3,1 g</span></div>
+          <div class="proto-mockup-row"><span>Hidratos de carbono</span><span>62,4 g</span></div>
+          <div class="proto-mockup-row sub"><span>de los cuales azucares</span><span>8,7 g</span></div>
+          <div class="proto-mockup-row"><span>Proteinas</span><span>12,8 g</span></div>
+          <div class="proto-mockup-row"><span>Sal</span><span>1,2 g</span></div>
+          <div style="text-align:center;padding:1rem 0 0.5rem;font-size:0.75rem;color:#6b7a8d">
+            ▊▊▊▊▊▊▊▊▊▊▊▊▊▊ 8 410128 780098
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>{# end proto-hero-inner #}
+</div>{# end proto-hero #}
+
+<div id="debug-overlay">
+  FPS: <span id="debug-fps">--</span><br>
+  Clusters: <span id="debug-clusters">--</span><br>
+  Mouse: <span id="debug-mouse">0, 0</span>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="importmap">
+{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.167.0/build/three.module.js"}}
+</script>
+<script type="module" src="{{ root_path }}/static/js/particles.js"></script>
+{% endblock %}
